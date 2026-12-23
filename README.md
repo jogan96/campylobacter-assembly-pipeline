@@ -34,7 +34,7 @@ No data download is needed beforehand. The pipeline fetches its own reads from t
 `config/samples.tsv`, a tab-separated file with one row per sample:
 
     sample       fq1_url                        fq2_url
-    DRR378445    ftp://...DRR378445_1.fastq.gz  ftp://...DRR378445_2.fastq.gz
+    DRR378445    https://...DRR378445_1.fastq.gz  https://...DRR378445_2.fastq.gz
 
 URLs are stored explicitly rather than derived from the accession. The ENA path layout is not consistent across accession formats, some runs sit under an extra numbered subdirectory, so constructing paths programmatically breaks on other datasets.
 
@@ -99,6 +99,8 @@ Every value below is a deliberate choice rather than a default.
 **SPAdes memory capped at 8 GB.** The default limit is 250 GB, which exceeds what WSL2 and most CI runners provide, and SPAdes aborts rather than adapting. Capping it makes the pipeline portable.
 
 **QUAST minimum contig length of 500 bp.** A standard threshold that excludes short fragments which inflate contig counts without contributing meaningful sequence.
+
+**HTTPS rather than FTP, with retries.** The ENA serves the same files over both. FTP is throttled or blocked outright on many cloud and institutional networks, and a single transient failure would otherwise abort the whole run. The fetch rule retries five times with a twenty second wait and treats rate-limit and server-error responses as retryable.
 
 **Data acquisition inside the workflow.** No FASTQ files are committed. The download is a rule, so data provenance lives in the code rather than in prose, the repository stays under a megabyte, and continuous integration genuinely tests the pipeline from a bare clone rather than from pre-staged files.
 
