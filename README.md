@@ -1,6 +1,6 @@
 # Campylobacter assembly and annotation pipeline
 
-[![Test pipeline](https://github.com/jogan96/campylobacter-assembly-pipeline/actions/workflows/test.yml/badge.svg)](https://github.com/jogan96/campylobacter-assembly-pipeline/actions/workflows/test.yml)
+[![Test pipeline](https://github.com/jogan96/campylobacter-assembly-pipeline/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jogan96/campylobacter-assembly-pipeline/actions/workflows/test.yml)
 
 A reproducible Snakemake workflow that takes *Campylobacter jejuni* short-read accessions from the European Nucleotide Archive and returns quality-controlled, annotated draft genome assemblies with a combined QC report. Every stage runs in a pinned conda environment, and the whole pipeline is executed on a clean machine on every push.
 
