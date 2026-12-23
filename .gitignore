@@ -1,0 +1,7 @@
+results/
+logs/
+.snakemake/
+resources/raw/
+*.fastq
+*.fastq.gz
+!resources/test_data/*.fastq.gz
