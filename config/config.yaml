@@ -1,0 +1,12 @@
+samples: config/samples.tsv
+
+subsample_pairs: 400000
+
+fastp:
+  min_length: 36
+
+spades:
+  mode: "--isolate"
+
+quast:
+  min_contig: 500

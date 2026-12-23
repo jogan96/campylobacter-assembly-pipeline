@@ -1,0 +1,6 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - wget=1.21.4
+  - seqtk=1.4

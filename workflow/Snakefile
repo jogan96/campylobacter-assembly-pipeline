@@ -1,0 +1,16 @@
+import pandas as pd
+
+configfile: "config/config.yaml"
+
+samples = pd.read_table(config["samples"]).set_index("sample", drop=False)
+SAMPLES = samples["sample"].tolist()
+
+rule all:
+    input:
+        "results/qc/multiqc_report.html",
+        expand("results/quast/{sample}/report.tsv", sample=SAMPLES)
+
+include: "rules/fetch.smk"
+include: "rules/qc.smk"
+include: "rules/assembly.smk"
+include: "rules/report.smk"
