@@ -2,7 +2,7 @@
 
 [![Test pipeline](https://github.com/jogan96/campylobacter-assembly-pipeline/actions/workflows/test.yml/badge.svg)](https://github.com/jogan96/campylobacter-assembly-pipeline/actions/workflows/test.yml)
 
-A reproducible Snakemake workflow that takes *Campylobacter jejuni* short-read accessions from the European Nucleotide Archive and returns quality-controlled draft genome assemblies with a combined QC report. Every stage runs in a pinned conda environment, and the whole pipeline is executed on a clean machine on every push.
+A reproducible Snakemake workflow that takes *Campylobacter jejuni* short-read accessions from the European Nucleotide Archive and returns quality-controlled, annotated draft genome assemblies with a combined QC report. Every stage runs in a pinned conda environment, and the whole pipeline is executed on a clean machine on every push.
 
 ![Pipeline DAG](docs/dag.svg)
 
@@ -26,6 +26,7 @@ No data download is needed beforehand. The pipeline fetches its own reads from t
 | Trim | fastp | Adapter removal and length filtering |
 | Assemble | SPAdes | De novo assembly in isolate mode |
 | Assess | QUAST | Contiguity and assembly statistics |
+| Annotate | Prokka | Gene prediction and functional annotation |
 | Report | MultiQC | Combines all per-sample metrics into one HTML report |
 
 ## Inputs
@@ -54,6 +55,7 @@ Run the test profile with:
       trimmed/              Adapter-trimmed reads
       assembly/<sample>/    SPAdes output including contigs.fasta
       quast/<sample>/       Assembly statistics
+      annotation/<sample>/  Prokka GFF, FAA, GBK and summary counts
       qc/
         fastqc/             Per-sample raw read QC
         fastp/              Trimming reports
@@ -71,6 +73,16 @@ Three *C. jejuni* isolates at approximately 37-fold coverage, contigs filtered a
 | DRR378465 | 35 | 1,706,539 | 140,106 | 5 | 30.27% |
 
 GC content of 30.3 to 30.5% is consistent with *C. jejuni* and serves as a first check against contamination. Total lengths fall within the expected 1.6 to 1.7 Mb range. An L50 of 4 to 5 means fewer than six contigs span half of each genome.
+
+Annotation of the same three assemblies with Prokka:
+
+| Sample | CDS | tRNA | rRNA | tmRNA |
+|---|---|---|---|---|
+| DRR378445 | 1,605 | 33 | 2 | 1 |
+| DRR378452 | 1,724 | 33 | 3 | 1 |
+| DRR378465 | 1,745 | 38 | 3 | 1 |
+
+CDS counts of 1,605 to 1,745 are consistent with published *C. jejuni* genomes. The low rRNA counts are expected rather than a failure. *C. jejuni* carries three rRNA operons which are near-identical repeats, and short-read assemblers collapse them into a single copy once coverage is sufficient to join the flanking sequence. A more fragmented assembly of the same organism leaves those copies on separate contigs and therefore reports more rRNA genes while being a worse assembly overall.
 
 ## Parameter decisions
 
@@ -98,7 +110,7 @@ Accessions were selected from the ENA portal API, filtered to paired-end Illumin
 
 - QUAST is run without a reference genome, so no misassembly or completeness metrics are reported
 - No contamination screening. GC content is used as a crude check, but a tool such as Kraken2 would be needed to detect mixed samples properly
-- No annotation stage. Prokka is a planned addition
+- rRNA operons are collapsed by short-read assembly, so rRNA gene counts underestimate the true number
 - No MLST or serotyping
 - `--isolate` mode is unsuitable for metagenomic or low-coverage input, so the pipeline is not general-purpose
 - Tested only on *C. jejuni* short-read Illumina data

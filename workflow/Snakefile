@@ -8,9 +8,11 @@ SAMPLES = samples["sample"].tolist()
 rule all:
     input:
         "results/qc/multiqc_report.html",
-        expand("results/quast/{sample}/report.tsv", sample=SAMPLES)
+        expand("results/quast/{sample}/report.tsv", sample=SAMPLES),
+        expand("results/annotation/{sample}/{sample}.gff", sample=SAMPLES)
 
 include: "rules/fetch.smk"
 include: "rules/qc.smk"
 include: "rules/assembly.smk"
+include: "rules/annotation.smk"
 include: "rules/report.smk"
