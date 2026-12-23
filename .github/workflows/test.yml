@@ -1,0 +1,29 @@
+name: Test pipeline
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -l {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: snakemake
+
+      - name: Install Snakemake
+        run: mamba install -y -c conda-forge -c bioconda snakemake=9 pandas
+
+      - name: Dry run
+        run: snakemake --snakefile workflow/Snakefile --configfile config/config_test.yaml -n -p
+
+      - name: Run pipeline on test profile
+        run: snakemake --snakefile workflow/Snakefile --configfile config/config_test.yaml --use-conda --cores 2
+
+      - name: Show assembly stats
+        run: cat results/quast/*/report.tsv
