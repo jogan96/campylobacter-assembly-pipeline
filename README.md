@@ -102,6 +102,8 @@ Every value below is a deliberate choice rather than a default.
 
 **HTTPS rather than FTP, with retries.** The ENA serves the same files over both. FTP is throttled or blocked outright on many cloud and institutional networks, and a single transient failure would otherwise abort the whole run. The fetch rule retries five times with a twenty second wait and treats rate-limit and server-error responses as retryable.
 
+**HTTPS rather than FTP, with retries.** The ENA serves the same files over both protocols. FTP is throttled, proxied badly or blocked outright on many cloud and institutional networks, and an FTP fetch that worked locally failed on a CI runner with a server error. The fetch rule now uses HTTPS and retries five times with a twenty second wait, treating rate-limit and server-error responses as retryable rather than fatal.
+
 **Data acquisition inside the workflow.** No FASTQ files are committed. The download is a rule, so data provenance lives in the code rather than in prose, the repository stays under a megabyte, and continuous integration genuinely tests the pipeline from a bare clone rather than from pre-staged files.
 
 ## Test data provenance
