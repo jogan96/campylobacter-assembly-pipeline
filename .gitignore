@@ -1,8 +1,7 @@
 results/
 logs/
 .snakemake/
-resources/raw/
 resources/reads/
-resources/test_data/
-*.fastq
-*.fastq.gz
+resources/raw/*
+!resources/raw/TEST001_1.fastq.gz
+!resources/raw/TEST001_2.fastq.gz

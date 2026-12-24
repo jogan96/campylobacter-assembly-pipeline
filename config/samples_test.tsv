@@ -1,2 +1,2 @@
 sample	fq1_url	fq2_url
-DRR378445	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR378/DRR378445/DRR378445_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR378/DRR378445/DRR378445_2.fastq.gz
+TEST001	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR378/DRR378445/DRR378445_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR378/DRR378445/DRR378445_2.fastq.gz
